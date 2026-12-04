@@ -2,6 +2,8 @@ FROM dunglas/frankenphp:1-php8.4-alpine
 
 WORKDIR /app
 
+RUN apk add --no-cache ca-certificates && update-ca-certificates
+
 RUN install-php-extensions pdo_mysql mbstring
 
 COPY Caddyfile /etc/caddy/Caddyfile
