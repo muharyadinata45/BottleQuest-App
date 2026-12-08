@@ -4,7 +4,7 @@ define('DB_HOST', 'gateway01.ap-northeast-1.prod.aws.tidbcloud.com');
 define('DB_PORT', '4000');
 define('DB_NAME', 'bq_bottlequest');
 define('DB_USER', '3i2MpA3ZxLiDsYg.root');
-define('DB_PASS', 'zLqXeulBys6bt7eW');
+define('DB_PASS', getenv('DB_PASS') ?: '');
 
 define('APP_NAME', 'BottleQuest');
 define('REWARD_TARGET', 5000);
@@ -25,14 +25,13 @@ try {
         DB_USER,
         DB_PASS,
         [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::MYSQL_ATTR_SSL_CA => '/etc/ssl/cert.pem',
             PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => true,
         ]
     );
 } catch (PDOException $e) {
-    die('Koneksi database gagal. Silakan coba lagi nanti.');
+        die('DB ERROR: ' . $e->getMessage());
 }
-
 require_once __DIR__ . '/functions.php';
